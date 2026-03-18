@@ -1,0 +1,200 @@
+/*
+    AlgoX - Black & Deep Green Theme
+    Sleek, modern UI with dark backgrounds and emerald/forest green accents.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #e5e7eb;
+}
+
+/* Background Gradients & Overall App Styling */
+.stApp {
+    background-color: #050505;
+    background-image: radial-gradient(circle at 50% 0%, rgba(4, 120, 87, 0.1), transparent 50%);
+    color: #f3f4f6;
+}
+
+/* Make Streamlit Top Header transparent */
+[data-testid="stHeader"] {
+    background-color: transparent !important;
+}
+
+/* Sidebar Customization */
+[data-testid="stSidebar"] {
+    background-color: #0a0a0a !important;
+    border-right: 1px solid rgba(16, 185, 129, 0.2);
+    box-shadow: 2px 0 10px rgba(0,0,0,0.5);
+}
+[data-testid="stSidebar"] .css-1d391kg {
+    padding-top: 2rem;
+}
+
+/* Style all structural containers to look like distinct clean cards */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #0c0f0d;
+    border: 1px solid rgba(16, 185, 129, 0.15) !important;
+    border-radius: 12px !important;
+    padding: 1.25rem !important; /* Slightly tighter padding for columns */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    margin-bottom: 0.5rem; /* Tighter vertical stacking */
+}
+
+/* The FIRST main container is our top KPI banner - make it distinct */
+.main [data-testid="stVerticalBlockBorderWrapper"]:first-of-type {
+    background-color: #121614; /* Slightly lighter/different dark green tint */
+    border: 1px solid rgba(16, 185, 129, 0.3) !important;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+    padding: 2rem !important;
+    margin-bottom: 2rem;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.4) !important;
+}
+
+/* Override metric styles for cleaner text inside the KPI banner */
+[data-testid="stMetric"] {
+    background: transparent;
+    border: none;
+    border-left: 2px solid #047857;
+    border-radius: 0px;
+    padding: 0.25rem 0.75rem !important;
+    animation: none;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+[data-testid="stMetric"]:hover {
+    transform: none;
+    box-shadow: none !important;
+    border-color: #10b981 !important;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #9ca3af !important;
+    font-weight: 500 !important;
+    text-transform: uppercase;
+    font-size: 0.85rem !important;
+    letter-spacing: 0.5px;
+}
+
+[data-testid="stMetricValue"] {
+    font-size: 2rem !important;
+    font-weight: 700;
+    color: #10b981;
+}
+
+/* Buttons */
+.stButton>button {
+    background-color: #047857;
+    color: white !important;
+    border: 1px solid #10b981;
+    border-radius: 6px;
+    font-weight: 500;
+    padding: 0.4rem 1rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(4, 120, 87, 0.3);
+}
+
+.stButton>button:hover {
+    background-color: #065f46;
+    border-color: #34d399;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    color: white !important;
+}
+
+.stButton>button:active {
+    background-color: #022c22;
+}
+
+/* Secondary/Outline Buttons (for things like example queries) */
+[data-testid="stSidebar"] .stButton>button {
+   background-color: #111111;
+   color: #d1d5db !important;
+   border: 1px solid rgba(16, 185, 129, 0.3);
+   box-shadow: none;
+}
+
+[data-testid="stSidebar"] .stButton>button:hover {
+   background-color: #1a1a1a;
+   border-color: #10b981;
+   color: #ffffff !important;
+}
+
+/* Inputs / Text Areas */
+div[data-baseweb="input"]>div {
+    background-color: #111111;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 6px;
+    color: #f3f4f6;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+div[data-baseweb="input"]>div:focus-within {
+    border-color: #10b981;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+/* Custom Dataframe / Table styling */
+[data-testid="stDataFrame"] {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+/* Headers */
+h1 {
+    font-weight: 700 !important;
+    color: #10b981 !important;
+    margin-bottom: 0 !important;
+    letter-spacing: -0.5px;
+}
+
+h2, h3, h4 {
+    font-weight: 600 !important;
+    color: #d1d5db !important;
+}
+
+hr {
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    margin: 1.5rem 0 !important;
+}
+
+/* Expanders */
+.streamlit-expanderHeader {
+    color: #d1d5db !important;
+    font-weight: 500 !important;
+}
+
+/* Alerts / Info Panels */
+[data-testid="stAlert"] {
+    background-color: rgba(4, 120, 87, 0.1) !important;
+    border: 1px solid rgba(16, 185, 129, 0.3) !important;
+    border-left: 4px solid #10b981 !important;
+    border-radius: 6px;
+    color: #a7f3d0 !important;
+}
+
+[data-testid="stAlert"] p {
+    color: #a7f3d0 !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+}
+
+/* Image Styling for specific injected pictures */
+img {
+    border-radius: 8px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+img:hover {
+    transform: scale(1.01);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+/* Hide streamlit footer */
+footer {visibility: hidden;}
